@@ -3,14 +3,17 @@ package ru.yandex.practicum.gym;
 public class CounterOfTrainings {
     private Coach coach;
     private int count;
-    CounterOfTrainings(Coach coach, int count){
+
+    CounterOfTrainings(Coach coach, int count) {
         this.coach = coach;
         this.count = count;
     }
-    public Coach getCoach(){
+
+    public Coach getCoach() {
         return coach;
     }
-    public int getCount(){
+
+    public int getCount() {
         return count;
     }
 }
