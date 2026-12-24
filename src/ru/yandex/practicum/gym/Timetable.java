@@ -7,34 +7,31 @@ public class Timetable {
     Comparator<TimeOfDay> comparator = new Comparator<TimeOfDay>() {
         @Override
         public int compare(TimeOfDay o1, TimeOfDay o2) {
-            if (o1.getHours() == o2.getHours()){
+            if (o1.getHours() == o2.getHours()) {
                 return o1.getMinutes() - o2.getMinutes();
-            }
-            else{
+            } else {
                 return o1.getHours() - o2.getHours();
             }
         }
     };
-    private HashMap<DayOfWeek,TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
+    private HashMap<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
         //сохраняем занятие в расписании
         DayOfWeek day = trainingSession.getDayOfWeek();
         TimeOfDay time = trainingSession.getTimeOfDay();
-        if (!timetable.containsKey(day)){
+        if (!timetable.containsKey(day)) {
             TreeMap<TimeOfDay, List<TrainingSession>> timeTable = new TreeMap<>(comparator);
             List<TrainingSession> listTrainingSession = new ArrayList<>();
             listTrainingSession.add(trainingSession);
             timeTable.put(time, listTrainingSession);
-            timetable.put(day,timeTable);
-        }
-        else{
+            timetable.put(day, timeTable);
+        } else {
             TreeMap<TimeOfDay, List<TrainingSession>> timeTable = timetable.get(day);
-            if (timeTable.containsKey(time)){
+            if (timeTable.containsKey(time)) {
                 List<TrainingSession> listTrainingSession = timeTable.get(time);
                 listTrainingSession.add(trainingSession);
-            }
-            else{
+            } else {
                 List<TrainingSession> listTrainingSession = new ArrayList<>();
                 listTrainingSession.add(trainingSession);
                 timeTable.put(time, listTrainingSession);
@@ -43,35 +40,33 @@ public class Timetable {
 
     }
 
-    public TreeMap<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayofWeek){
-        if (timetable.containsKey(dayofWeek)){
+    public TreeMap<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayofWeek) {
+        if (timetable.containsKey(dayofWeek)) {
             TreeMap<TimeOfDay, List<TrainingSession>> timeTable = timetable.get(dayofWeek);
             return timeTable;
-        }
-        else{
+        } else {
             TreeMap<TimeOfDay, List<TrainingSession>> timeTable = new TreeMap<>(comparator);
             return timeTable;
         }
     }
 
     public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayofWeek, TimeOfDay timeOfDay) {
-        if (timetable.containsKey(dayofWeek)){
+        if (timetable.containsKey(dayofWeek)) {
             TreeMap<TimeOfDay, List<TrainingSession>> timeTable = timetable.get(dayofWeek);
-            if (timeTable.containsKey(timeOfDay)){
+            if (timeTable.containsKey(timeOfDay)) {
                 List<TrainingSession> listTrainingSession = timeTable.get(timeOfDay);
                 return listTrainingSession;
-            }
-            else{
+            } else {
                 List<TrainingSession> listTrainingSession = new ArrayList<>();
                 return listTrainingSession;
             }
 
-        }
-        else{
+        } else {
             List<TrainingSession> listTrainingSession = new ArrayList<>();
             return listTrainingSession;
         }
     }
+
     public List<CounterOfTrainings> getCountByCoaches() {
         HashMap<Coach, Integer> counterTrainings = new HashMap<>();
 
@@ -98,7 +93,7 @@ public class Timetable {
         Comparator<CounterOfTrainings> comparatorForList = new Comparator<CounterOfTrainings>() {
             @Override
             public int compare(CounterOfTrainings o1, CounterOfTrainings o2) {
-               return o2.getCount() - o1.getCount();
+                return o2.getCount() - o1.getCount();
             }
         };
         counters.sort(comparatorForList);
