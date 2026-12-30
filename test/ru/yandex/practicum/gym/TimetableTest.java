@@ -134,11 +134,13 @@ public class TimetableTest {
         Timetable timetable = new Timetable();
 
         Group group = new Group("Акробатика для детей", Age.CHILD, 60);
-        Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
 
-        TrainingSession session1 = new TrainingSession(group, coach, DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+        Coach coach1 = new Coach("Васильев", "Николай", "Сергеевич");
+        Coach coach2 = new Coach("Васильев", "Николай", "Сергеевич");
 
-        TrainingSession session2 = new TrainingSession(group, coach, DayOfWeek.TUESDAY, new TimeOfDay(15, 0));
+        TrainingSession session1 = new TrainingSession(group, coach1, DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+
+        TrainingSession session2 = new TrainingSession(group, coach2, DayOfWeek.TUESDAY, new TimeOfDay(15, 0));
 
         timetable.addNewTrainingSession(session1);
         timetable.addNewTrainingSession(session2);
@@ -146,7 +148,7 @@ public class TimetableTest {
         List<CounterOfTrainings> result = timetable.getCountByCoaches();
 
         Assertions.assertEquals(1, result.size());
-        Assertions.assertEquals(coach, result.get(0).getCoach());
+        Assertions.assertEquals(coach1, result.get(0).getCoach());
         Assertions.assertEquals(2, result.get(0).getCount());
     }
 

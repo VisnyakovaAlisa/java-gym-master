@@ -17,36 +17,25 @@ public class Timetable {
     private HashMap<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
-        //сохраняем занятие в расписании
         DayOfWeek day = trainingSession.getDayOfWeek();
         TimeOfDay time = trainingSession.getTimeOfDay();
-        if (!timetable.containsKey(day)) {
-            TreeMap<TimeOfDay, List<TrainingSession>> timeTable = new TreeMap<>(comparator);
-            List<TrainingSession> listTrainingSession = new ArrayList<>();
-            listTrainingSession.add(trainingSession);
-            timeTable.put(time, listTrainingSession);
-            timetable.put(day, timeTable);
-        } else {
-            TreeMap<TimeOfDay, List<TrainingSession>> timeTable = timetable.get(day);
-            if (timeTable.containsKey(time)) {
-                List<TrainingSession> listTrainingSession = timeTable.get(time);
-                listTrainingSession.add(trainingSession);
-            } else {
-                List<TrainingSession> listTrainingSession = new ArrayList<>();
-                listTrainingSession.add(trainingSession);
-                timeTable.put(time, listTrainingSession);
-            }
-        }
 
+        TreeMap<TimeOfDay, List<TrainingSession>> timeTable =
+                timetable.computeIfAbsent(day, key -> new TreeMap<>(comparator));
+
+        List<TrainingSession> listTrainingSession =
+                new ArrayList<>(timeTable.getOrDefault(time, Collections.emptyList()));
+
+        listTrainingSession.add(trainingSession);
+
+        timeTable.put(time, Collections.unmodifiableList(listTrainingSession));
     }
 
-    public TreeMap<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayofWeek) {
+    public NavigableMap<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayofWeek) {
         if (timetable.containsKey(dayofWeek)) {
-            TreeMap<TimeOfDay, List<TrainingSession>> timeTable = timetable.get(dayofWeek);
-            return timeTable;
+            return Collections.unmodifiableNavigableMap(timetable.get(dayofWeek));
         } else {
-            TreeMap<TimeOfDay, List<TrainingSession>> timeTable = new TreeMap<>(comparator);
-            return timeTable;
+            return Collections.emptyNavigableMap();
         }
     }
 
@@ -55,15 +44,13 @@ public class Timetable {
             TreeMap<TimeOfDay, List<TrainingSession>> timeTable = timetable.get(dayofWeek);
             if (timeTable.containsKey(timeOfDay)) {
                 List<TrainingSession> listTrainingSession = timeTable.get(timeOfDay);
-                return listTrainingSession;
+                return Collections.unmodifiableList(listTrainingSession);
             } else {
-                List<TrainingSession> listTrainingSession = new ArrayList<>();
-                return listTrainingSession;
+                return Collections.emptyList();
             }
 
         } else {
-            List<TrainingSession> listTrainingSession = new ArrayList<>();
-            return listTrainingSession;
+            return Collections.emptyList();
         }
     }
 
