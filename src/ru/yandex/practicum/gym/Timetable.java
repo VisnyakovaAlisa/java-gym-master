@@ -42,13 +42,8 @@ public class Timetable {
     public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayofWeek, TimeOfDay timeOfDay) {
         if (timetable.containsKey(dayofWeek)) {
             TreeMap<TimeOfDay, List<TrainingSession>> timeTable = timetable.get(dayofWeek);
-            if (timeTable.containsKey(timeOfDay)) {
-                List<TrainingSession> listTrainingSession = timeTable.get(timeOfDay);
-                return Collections.unmodifiableList(listTrainingSession);
-            } else {
-                return Collections.emptyList();
-            }
-
+            List<TrainingSession> listTrainingSession = timeTable.getOrDefault(timeOfDay, Collections.emptyList());
+            return listTrainingSession;
         } else {
             return Collections.emptyList();
         }
@@ -60,12 +55,7 @@ public class Timetable {
         for (TreeMap<TimeOfDay, List<TrainingSession>> day : timetable.values()) {
             for (List<TrainingSession> list : day.values()) {
                 for (TrainingSession training : list) {
-                    if (counterTrainings.containsKey(training.getCoach())) {
-                        Integer count = counterTrainings.get(training.getCoach()) + 1;
-                        counterTrainings.put(training.getCoach(), count);
-                    } else {
-                        counterTrainings.put(training.getCoach(), 1);
-                    }
+                    counterTrainings.merge(training.getCoach(), 1, Integer::sum);
                 }
             }
         }

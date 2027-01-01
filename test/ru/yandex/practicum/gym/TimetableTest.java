@@ -99,8 +99,8 @@ public class TimetableTest {
 
         timetable.addNewTrainingSession(session1);
         timetable.addNewTrainingSession(session2);
-
-        Assertions.assertEquals(2, timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY, new TimeOfDay(13, 0)).size());
+        Assertions.assertEquals(session1, timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY, new TimeOfDay(13, 0)).get(0));
+        Assertions.assertEquals(session2, timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY, new TimeOfDay(13, 0)).get(1));
     }
 
     @Test
